@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="25" time="551.912" timestamp="2026-12-14T18:52:34.558778+00:00" hostname="sjc20-cw752-aafd6c9c-7d2d-47ee-8fee-55b409c5ca56-BE193ACFEE92.local"><testcase classname="tests.test_api_build" name="test_recipe_builds[osx_rpath]" time="107.853" /><testcase classname="tests.test_api_build" name="test_recipe_builds[python_build_run]" time="67.976"><failure message="SystemExit: 1">Traceback (most recent call last):
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/path_actions.py", line 1494, in _finish_extract
+    raw_index_json = read_index_json(self.target_full_path)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/gateways/disk/read.py", line 104, in read_index_json
+    with open_utf8(join(extracted_package_directory, "info", "index.json")) as fi:
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/common/compat.py", line 63, in open_utf8
+    return builtins.open(
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/runner/conda_pkgs_dir/python-3.10.18-hc958d9f_0/info/index.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 344, in from_call
+    result: TResult | None = func()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 246, in &lt;lambda&gt;
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/logging.py", line 850, in pytest_runtest_call
+    yield
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/capture.py", line 900, in pytest_runtest_call
+    return (yield)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/skipping.py", line 263, in pytest_runtest_call
+    return (yield)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 178, in pytest_runtest_call
+    item.runtest()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/python.py", line 1671, in runtest
+    self.ihook.pytest_pyfunc_call(pyfuncitem=self)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/python.py", line 157, in pytest_pyfunc_call
+    result = testfunction(**testargs)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/tests/test_api_build.py", line 168, in test_recipe_builds
+    api.build(str(recipe), config=testing_config)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/api.py", line 242, in build
+    return build_tree(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 3700, in build_tree
+    packages_from_this = build(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 2374, in build
+    output_metas = expand_outputs([(m, need_source_download, need_reparse_in_env)])
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/render.py", line 1034, in expand_outputs
+    for output_dict, m in deepcopy(_m).get_output_metadata_set(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/metadata.py", line 2804, in get_output_metadata_set
+    conda_packages = finalize_outputs_pass(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/metadata.py", line 1094, in finalize_outputs_pass
+    fm = finalize_metadata(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/render.py", line 755, in finalize_metadata
+    build_unsat, host_unsat = add_upstream_pins(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/render.py", line 510, in add_upstream_pins
+    build_deps, build_unsat, extra_run_specs_from_build = _read_upstream_pin_files(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/render.py", line 496, in _read_upstream_pin_files
+    extra_run_specs = get_upstream_pins(m, precs, env)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/render.py", line 466, in get_upstream_pins
+    loc, dist = execute_download_actions(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/render.py", line 429, in execute_download_actions
+    pfe.execute()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/package_cache_data.py", line 999, in execute
+    process_extract_action._finish_extract()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/path_actions.py", line 1503, in _finish_extract
+    sys.exit(1)
+SystemExit: 1</failure></testcase><testcase classname="tests.test_api_build" name="test_recipe_builds[binary_has_prefix_files_list]" time="116.338" /><testcase classname="tests.test_api_build" name="test_recipe_builds[entry_points]" time="175.598" /><testcase classname="tests.test_api_build" name="test_recipe_builds[python_run]" time="76.232" /><testcase classname="tests.test_api_build" name="test_recipe_builds[osx_is_app]" time="100.125" /><testcase classname="tests.test_api_build" name="test_recipe_builds[has_prefix_files]" time="118.482" /><testcase classname="tests.test_api_build" name="test_recipe_builds[numpy_build_run]" time="171.771" /><testcase classname="tests.test_api_build" name="test_recipe_builds[entry_points_have_prefix]" time="146.060" /><testcase classname="tests.test_api_build" name="test_recipe_builds[build_env]" time="60.883" /><testcase classname="tests.test_api_build" name="test_recipe_builds[symlinks]" time="42.493" /><testcase classname="tests.test_api_build" name="test_recipe_builds[jinja2]" time="92.524" /><testcase classname="tests.test_api_build" name="test_recipe_builds[noarch_generic]" time="32.522" /><testcase classname="tests.test_api_build" name="test_recipe_builds[fix_permissions]" time="17.313" /><testcase classname="tests.test_api_build" name="test_recipe_builds[patch]" time="39.567" /><testcase classname="tests.test_api_build" name="test_recipe_builds[source_git]" time="75.364" /><testcase classname="tests.test_api_build" name="test_recipe_builds[libarchive]" time="37.962" /><testcase classname="tests.test_api_build" name="test_python_version_independent" time="105.235" /><testcase classname="tests.test_api_build" name="test_recipe_builds[test_source_files]" time="44.480" /><testcase classname="tests.test_api_build" name="test_early_abort" time="69.526" /><testcase classname="tests.test_api_build" name="test_cmake_generator[3.10-64]" time="102.510" /><testcase classname="tests.test_api_build" name="test_copy_read_only_file_with_xattr" time="6.913" /><testcase classname="tests.test_api_build" name="test_env_creation_fail_exits_build" time="53.761" /><testcase classname="tests.test_api_build" name="test_build_with_no_activate_does_not_activate" time="34.674" /><testcase classname="tests.test_metadata" name="test_build_bootstrap_env_by_name" time="36.484" /></testsuite></testsuites>
