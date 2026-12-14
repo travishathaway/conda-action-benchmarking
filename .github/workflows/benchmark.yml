@@ -534,7 +534,7 @@ jobs:
 
       - name: Checkout Data Branch
         run: |
-          git init -q data
+          git init -q --object-format="$(git -C main rev-parse --show-object-format)" data
           cd data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
