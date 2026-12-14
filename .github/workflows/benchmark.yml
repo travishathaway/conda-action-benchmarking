@@ -1,0 +1,609 @@
+name: Rosetta macOS benchmark
+
+# Benchmarks a selection of conda-build tests on Intel macOS (osx-64), Apple Silicon
+# running osx-64 under Rosetta 2, and native Apple Silicon (osx-arm64).
+# Setup mirrors the macOS job of conda-build's tests.yml at
+# conda/conda-build@8816fc2c77e673fbf2c68ee8f88136f32ea69d92.
+
+permissions:
+  contents: read  # Check out the source.
+
+on:
+  workflow_dispatch:
+    inputs:
+      conda_build_ref:
+        description: conda-build ref (SHA, branch or tag) to benchmark
+        type: string
+        default: 8816fc2c77e673fbf2c68ee8f88136f32ea69d92
+      suite:
+        description: curated (benchmark/curated-tests.txt) or full (CI marker expressions)
+        type: choice
+        default: curated
+        options: [curated, full]
+      repetitions:
+        description: Repetitions per configuration, group and cache mode
+        type: number
+        default: 3
+      cache_mode:
+        description: Package cache state to measure
+        type: choice
+        default: both
+        options: [both, cold, warm]
+      include_native_arm:
+        description: Include the native osx-arm64 reference configuration
+        type: boolean
+        default: true
+      report_only:
+        description: Skip benchmarks and only regenerate the report
+        type: boolean
+        default: false
+
+concurrency:
+  # Queue dispatches so only one run pushes to the benchmark-results branch at a time.
+  group: benchmark
+  cancel-in-progress: false
+
+env:
+  # https://conda.github.io/conda-libmamba-solver/user-guide/configuration/#advanced-options
+  CONDA_LIBMAMBA_SOLVER_NO_CHANNELS_FROM_INSTALLED: true
+
+jobs:
+  plan:
+    if: ${{ !inputs.report_only }}
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.resolve.outputs.sha }}
+      dispatched_at: ${{ steps.resolve.outputs.dispatched_at }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      prime: ${{ steps.matrix.outputs.prime }}
+      has_warm: ${{ steps.matrix.outputs.has_warm }}
+    steps:
+      - name: Resolve conda-build ref
+        id: resolve
+        env:
+          REF: ${{ inputs.conda_build_ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$REF" =~ ^[0-9a-f]{40}$ ]]; then
+            sha="$REF"
+          else
+            refs="$(git ls-remote https://github.com/conda/conda-build.git "$REF" "$REF^{}" || true)"
+            # Prefer the peeled commit of an annotated tag over the tag object.
+            sha="$( (grep -E '\^\{\}$' <<< "$refs" || true) | head -n1 | cut -f1)"
+            if [ -z "$sha" ]; then sha="$(head -n1 <<< "$refs" | cut -f1)"; fi
+          fi
+          if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::could not resolve conda-build ref '$REF'"
+            exit 1
+          fi
+          echo "conda-build $REF -> $sha"
+          {
+            echo "sha=$sha"
+            echo "dispatched_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Build matrix
+        id: matrix
+        env:
+          SHA: ${{ steps.resolve.outputs.sha }}
+          SUITE: ${{ inputs.suite }}
+          REPETITIONS: ${{ inputs.repetitions }}
+          CACHE_MODE: ${{ inputs.cache_mode }}
+          INCLUDE_NATIVE_ARM: ${{ inputs.include_native_arm }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, sys, time
+
+          sha = os.environ["SHA"]
+          reps = int(float(os.environ["REPETITIONS"]))
+          caches = {"both": ["cold", "warm"], "cold": ["cold"], "warm": ["warm"]}[os.environ["CACHE_MODE"]]
+          month = time.strftime("%Y%m", time.gmtime())
+          configs = [
+              {"config": "intel-osx64", "runner": "macos-15-intel", "arch": "x64",
+               "subdir": "osx-64", "machine": "x86_64", "translated": 0},
+              {"config": "arm-rosetta-osx64", "runner": "macos-15", "arch": "x64",
+               "subdir": "osx-64", "machine": "x86_64", "translated": 1},
+          ]
+          if os.environ["INCLUDE_NATIVE_ARM"] == "true":
+              configs.append({"config": "arm-native-arm64", "runner": "macos-15", "arch": "arm64",
+                              "subdir": "osx-arm64", "machine": "arm64", "translated": 0})
+          for c in configs:
+              c["cache_key"] = f"bench-{c['config']}-{sha}-py3.10-{month}"
+
+          markers = {"serial": "serial and not benchmark", "parallel": "not serial and not benchmark"}
+          include = [
+              {**c, "group": group, "marker": markers[group], "cache": cache, "rep": rep}
+              for c in configs
+              for group in ("serial", "parallel")
+              for cache in caches
+              for rep in range(1, reps + 1)
+          ]
+          if not 1 <= len(include) <= 256:
+              sys.exit(f"::error::{len(include)} bench jobs; GitHub allows 1-256 per matrix (lower repetitions)")
+          print(f"{len(include)} bench jobs, suite={os.environ['SUITE']}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"matrix={json.dumps({'include': include})}\n")
+              fh.write(f"prime={json.dumps({'include': configs})}\n")
+              fh.write(f"has_warm={'true' if 'warm' in caches else 'false'}\n")
+          EOF
+
+  # Populate the warm cache once per configuration. Warm bench jobs only restore it.
+  prime:
+    needs: plan
+    if: needs.plan.outputs.has_warm == 'true'
+    name: prime ${{ matrix.config }}
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        # https://github.com/conda-incubator/setup-miniconda#use-a-default-shell
+        shell: bash -el {0}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.prime) }}
+    env:
+      CONDA_ALWAYS_COPY: 'true'
+      BENCH_SUBDIR: ${{ matrix.subdir }}
+    steps:
+      - name: Look Up Cache
+        id: lookup
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/conda_pkgs_dir
+            ~/macosx_sdks
+          key: ${{ matrix.cache_key }}
+          lookup-only: true
+
+      - name: Checkout conda-build
+        if: steps.lookup.outputs.cache-hit != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: conda/conda-build
+          ref: ${{ needs.plan.outputs.sha }}
+          path: conda-build
+          persist-credentials: false
+
+      - name: Enable Rosetta
+        if: steps.lookup.outputs.cache-hit != 'true' && matrix.config == 'arm-rosetta-osx64'
+        run: |
+          softwareupdate --install-rosetta --agree-to-license || true
+          arch -x86_64 /usr/bin/true
+          echo "CONDA_SUBDIR=osx-64" >> "$GITHUB_ENV"
+
+      - name: Setup Miniconda
+        if: steps.lookup.outputs.cache-hit != 'true'
+        uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
+        with:
+          miniforge-version: latest
+          architecture: ${{ matrix.arch }}
+          condarc-file: conda-build/.github/condarc
+          pkgs-dirs: ~/conda_pkgs_dir
+          run-post: false  # skip post cleanup
+
+      - name: SDK Download
+        if: steps.lookup.outputs.cache-hit != 'true'
+        run: |
+          if [ "$BENCH_SUBDIR" != "osx-arm64" ]; then
+            MACOSX_SDK_VERSION=10.15
+            MACOSX_SDK_SHA256=ac75d9e0eb619881f5aa6240689fce862dcb8e123f710032b7409ff5f4c3d18b
+            MACOSX_SDK_DIR="${HOME}/macosx_sdks"
+            mkdir -p "${MACOSX_SDK_DIR}"
+            if [ ! -d "${MACOSX_SDK_DIR}/MacOSX${MACOSX_SDK_VERSION}.sdk" ]; then
+              url="https://github.com/phracker/MacOSX-SDKs/releases/download/11.3/MacOSX${MACOSX_SDK_VERSION}.sdk.tar.xz"
+              curl -L --output "MacOSX${MACOSX_SDK_VERSION}.sdk.tar.xz" "${url}"
+              echo "${MACOSX_SDK_SHA256} *MacOSX${MACOSX_SDK_VERSION}.sdk.tar.xz" | shasum -a 256 -c
+              tar -xf "MacOSX${MACOSX_SDK_VERSION}.sdk.tar.xz" -C "${MACOSX_SDK_DIR}"
+            fi
+          fi
+
+      - name: Conda Install
+        if: steps.lookup.outputs.cache-hit != 'true'
+        working-directory: conda-build
+        run: >
+          conda install
+          --yes
+          --file tests/requirements.txt
+          --file "tests/requirements-${RUNNER_OS}.txt"
+          --file tests/requirements-ci.txt
+          "python=3.10"
+          "conda-forge::conda"
+
+      - name: Save Cache
+        if: steps.lookup.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/conda_pkgs_dir
+            ~/macosx_sdks
+          key: ${{ matrix.cache_key }}
+
+  bench:
+    needs: [plan, prime]
+    # prime is skipped for cold-only dispatches; a failed prime shows up as warm cache misses.
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    # collect_metrics.py and the collect job match on this name.
+    name: bench ${{ matrix.config }} ${{ matrix.group }} ${{ matrix.cache }} r${{ matrix.rep }}
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        # https://github.com/conda-incubator/setup-miniconda#use-a-default-shell
+        shell: bash -el {0}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      # Test copy mode for https://github.com/conda-forge/cmake-feedstock/issues/230.
+      CONDA_ALWAYS_COPY: 'true'
+      PYTEST_MARKER: ${{ matrix.marker }}
+      BENCH_CONFIG: ${{ matrix.config }}
+      BENCH_RUNNER: ${{ matrix.runner }}
+      BENCH_GROUP: ${{ matrix.group }}
+      BENCH_CACHE: ${{ matrix.cache }}
+      BENCH_REP: ${{ matrix.rep }}
+      BENCH_SUBDIR: ${{ matrix.subdir }}
+      BENCH_SUITE: ${{ inputs.suite }}
+      BENCH_CB_SHA: ${{ needs.plan.outputs.sha }}
+      BENCH_DISPATCHED_AT: ${{ needs.plan.outputs.dispatched_at }}
+      EXPECT_MACHINE: ${{ matrix.machine }}
+      EXPECT_TRANSLATED: ${{ matrix.translated }}
+    steps:
+      - name: Start Timer
+        run: |
+          BENCH_DIR="$RUNNER_TEMP/bench"
+          mkdir -p "$BENCH_DIR/out"
+          now="$(date +%s)"
+          echo "start=$now" > "$BENCH_DIR/timings.env"
+          {
+            echo "BENCH_DIR=$BENCH_DIR"
+            echo "T0=$now"
+          } >> "$GITHUB_ENV"
+
+      - name: Checkout Source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Checkout conda-build
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: conda/conda-build
+          ref: ${{ needs.plan.outputs.sha }}
+          path: conda-build
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Mark checkout
+        run: echo "checkout=$(date +%s)" >> "$BENCH_DIR/timings.env"
+
+      - name: Enable Rosetta
+        if: matrix.config == 'arm-rosetta-osx64'
+        run: |
+          softwareupdate --install-rosetta --agree-to-license || true
+          arch -x86_64 /usr/bin/true
+          echo "CONDA_SUBDIR=osx-64" >> "$GITHUB_ENV"
+          echo "rosetta=$(date +%s)" >> "$BENCH_DIR/timings.env"
+
+      - name: Restore Cache
+        id: cache
+        if: matrix.cache == 'warm'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/conda_pkgs_dir
+            ~/macosx_sdks
+          key: ${{ matrix.cache_key }}
+
+      - name: Mark cache restore
+        if: matrix.cache == 'warm'
+        env:
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+          CACHE_KEY: ${{ matrix.cache_key }}
+        run: |
+          echo "cache_restore=$(date +%s)" >> "$BENCH_DIR/timings.env"
+          echo "BENCH_CACHE_HIT=${CACHE_HIT:-false}" >> "$GITHUB_ENV"
+          if [ "$CACHE_HIT" != "true" ]; then
+            echo "::warning::warm cache miss for ${CACHE_KEY}; this job will be excluded from warm stats"
+          fi
+
+      - name: Setup Miniconda
+        uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
+        with:
+          miniforge-version: latest
+          architecture: ${{ matrix.arch }}
+          condarc-file: conda-build/.github/condarc
+          pkgs-dirs: ~/conda_pkgs_dir
+          run-post: false  # skip post cleanup
+
+      - name: Mark setup-miniconda
+        run: echo "setup_miniconda=$(date +%s)" >> "$BENCH_DIR/timings.env"
+
+      - name: SDK Download
+        # osx-64: 10.15 SDK as in conda-build CI. osx-arm64: the Xcode SDK (10.15 has no arm64).
+        run: |
+          if [ "$BENCH_SUBDIR" = "osx-arm64" ]; then
+            MACOSX_SDK_ROOT="$(xcrun --sdk macosx --show-sdk-path)"
+          else
+            MACOSX_SDK_VERSION=10.15
+            MACOSX_SDK_SHA256=ac75d9e0eb619881f5aa6240689fce862dcb8e123f710032b7409ff5f4c3d18b
+
+            MACOSX_SDK_DIR="${HOME}/macosx_sdks"
+            if [ ! -d "${MACOSX_SDK_DIR}" ]; then mkdir "${MACOSX_SDK_DIR}"; fi
+
+            MACOSX_SDK_ROOT="${MACOSX_SDK_DIR}/MacOSX${MACOSX_SDK_VERSION}.sdk"
+            if [ ! -d "${MACOSX_SDK_ROOT}" ]; then
+              url="https://github.com/phracker/MacOSX-SDKs/releases/download/11.3/MacOSX${MACOSX_SDK_VERSION}.sdk.tar.xz"
+              curl -L --output "MacOSX${MACOSX_SDK_VERSION}.sdk.tar.xz" "${url}"
+
+              echo "${MACOSX_SDK_SHA256} *MacOSX${MACOSX_SDK_VERSION}.sdk.tar.xz" | shasum -a 256 -c
+              tar -xf "MacOSX${MACOSX_SDK_VERSION}.sdk.tar.xz" -C "${MACOSX_SDK_DIR}"
+            fi
+          fi
+          echo "MACOSX_SDK_ROOT=${MACOSX_SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "sdk=$(date +%s)" >> "$BENCH_DIR/timings.env"
+
+      - name: Conda Install
+        working-directory: conda-build
+        run: |
+          conda install \
+            --yes \
+            --file tests/requirements.txt \
+            --file "tests/requirements-${RUNNER_OS}.txt" \
+            --file tests/requirements-ci.txt \
+            "python=3.10" \
+            "conda-forge::conda"
+          echo "conda_install=$(date +%s)" >> "$BENCH_DIR/timings.env"
+
+      - name: Install Self
+        working-directory: conda-build
+        run: |
+          pip install -e . --no-deps --no-build-isolation --break-system-packages
+          echo "install_self=$(date +%s)" >> "$BENCH_DIR/timings.env"
+
+      - name: Conda Info
+        run: python -m conda info --verbose
+
+      - name: Conda List
+        run: conda list --show-channel-urls
+
+      - name: Verify Architecture
+        # Fails the job if osx-64 is not running under the expected translation mode.
+        run: |
+          python - <<'EOF'
+          import json, os, platform, subprocess, sys, time
+          from pathlib import Path
+
+          bench = Path(os.environ["BENCH_DIR"])
+
+          def run(*cmd):
+              try:
+                  return subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
+              except OSError:
+                  return ""
+
+          # Spawned from the test Python, so this reports the translation state its children inherit.
+          raw = run("sysctl", "-n", "sysctl.proc_translated")
+          info = json.loads(run(sys.executable, "-m", "conda", "info", "--json") or "{}")
+          arch = {
+              "machine": platform.machine(),
+              "translated": int(raw) if raw.isdigit() else 0,
+              "conda_subdir": info.get("platform"),
+              "python_file": run("file", "-b", os.path.realpath(sys.executable)),
+          }
+          expected = {
+              "machine": os.environ["EXPECT_MACHINE"],
+              "translated": int(os.environ["EXPECT_TRANSLATED"]),
+              "conda_subdir": os.environ["BENCH_SUBDIR"],
+          }
+          arch["expected"] = expected
+          arch["verified"] = all(arch[key] == value for key, value in expected.items())
+
+          try:
+              from xdist.plugin import auto_detect_cpus
+              workers = auto_detect_cpus()
+          except Exception:
+              workers = os.cpu_count()
+          resources = {
+              "ncpu": int(run("sysctl", "-n", "hw.ncpu") or 0) or None,
+              "memsize": int(run("sysctl", "-n", "hw.memsize") or 0) or None,
+              "cpu_brand": run("sysctl", "-n", "machdep.cpu.brand_string"),
+              "macos_version": f"{run('sw_vers', '-productVersion')} ({run('sw_vers', '-buildVersion')})",
+              "image_os": os.environ.get("ImageOS"),
+              "image_version": os.environ.get("ImageVersion"),
+              "cpu_count": os.cpu_count(),
+              "xdist_workers": workers,
+          }
+
+          import conda, conda_build
+          versions = {
+              "python": platform.python_version(),
+              "conda": conda.__version__,
+              "conda_build": conda_build.__version__,
+          }
+
+          for name, data in (("arch", arch), ("resources", resources), ("versions", versions)):
+              (bench / f"{name}.json").write_text(json.dumps(data, indent=2))
+              print(name, json.dumps(data, indent=2))
+          with open(bench / "timings.env", "a") as fh:
+              fh.write(f"verify={int(time.time())}\n")
+          if not arch["verified"]:
+              print(f"::error::architecture verification failed: got {arch}, expected {expected}")
+              sys.exit(1)
+          EOF
+
+      - name: Select Tests
+        working-directory: conda-build
+        run: |
+          if [ "$BENCH_SUITE" = "curated" ]; then
+            python ../benchmark/select_tests.py \
+              --curated ../benchmark/curated-tests.txt \
+              --group "$BENCH_GROUP" \
+              --marker "$PYTEST_MARKER" \
+              --out "$BENCH_DIR/selected-tests.txt" \
+              --summary "$BENCH_DIR/selection.json"
+          else
+            : > "$BENCH_DIR/selected-tests.txt"
+          fi
+          echo "select=$(date +%s)" >> "$BENCH_DIR/timings.env"
+
+      - name: Run Tests
+        # Test failures are data, not job failures. Coverage, reruns and pytest-split
+        # bookkeeping are disabled (addopts cleared) so they do not distort timings.
+        continue-on-error: true
+        working-directory: conda-build
+        env:
+          CONDA_BUILD_SYSROOT: ${{ env.MACOSX_SDK_ROOT }}
+        run: |
+          ids=()
+          while IFS= read -r line; do
+            if [ -n "$line" ]; then ids+=("$line"); fi
+          done < "$BENCH_DIR/selected-tests.txt"
+          set +e
+          pytest \
+            -o addopts="" \
+            -p no:cacheprovider \
+            -p no:rerunfailures \
+            --color=yes \
+            --tb=native \
+            -vv \
+            --durations=16 \
+            --junitxml="$BENCH_DIR/junit.xml" \
+            -n auto \
+            -m "$PYTEST_MARKER" \
+            ${ids[@]+"${ids[@]}"}
+          code=$?
+          set -e
+          echo "$code" > "$BENCH_DIR/exit_code"
+          echo "tests=$(date +%s)" >> "$BENCH_DIR/timings.env"
+          exit "$code"
+
+      - name: Collect Metrics
+        if: always()
+        # System Python: works even if conda setup failed.
+        shell: bash {0}
+        run: >
+          /usr/bin/python3 benchmark/collect_metrics.py job
+          --bench-dir "$BENCH_DIR"
+          --out-dir "$BENCH_DIR/out"
+
+      - name: Upload Results
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: bench-${{ matrix.config }}-${{ matrix.group }}-${{ matrix.cache }}-r${{ matrix.rep }}
+          path: ${{ runner.temp }}/bench/out
+          if-no-files-found: warn
+          retention-days: 14
+
+  collect:
+    needs: [plan, bench]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Push results and report to the benchmark-results branch.
+      actions: read  # Read job timings for this run.
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DATA_BRANCH: benchmark-results
+      RESULTS_DIR: results/${{ github.run_id }}-${{ github.run_attempt }}
+      REPORT_ONLY: ${{ inputs.report_only }}
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: main
+          persist-credentials: false
+
+      - name: Download Artifacts
+        if: ${{ !inputs.report_only }}
+        continue-on-error: true  # nothing to download if every bench job was skipped
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: bench-*
+          path: artifacts
+
+      - name: Fetch Job Timings
+        if: ${{ !inputs.report_only }}
+        run: |
+          gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}/jobs?per_page=100" \
+            --jq '.jobs[] | [.name, (.started_at // ""), (.completed_at // "")] | @tsv' > jobs.tsv
+          echo "$(wc -l < jobs.tsv) job(s) in this run attempt"
+
+      - name: Checkout Data Branch
+        run: |
+          git init -q data
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git config "http.https://github.com/.extraheader" \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          if git ls-remote --exit-code --heads origin "$DATA_BRANCH" > /dev/null; then
+            git fetch -q origin "$DATA_BRANCH"
+            git checkout -q -b "$DATA_BRANCH" FETCH_HEAD
+          else
+            echo "creating orphan branch $DATA_BRANCH"
+            git checkout -q --orphan "$DATA_BRANCH"
+          fi
+
+      - name: Store Results
+        if: ${{ !inputs.report_only }}
+        run: |
+          mkdir -p artifacts
+          python3 main/benchmark/collect_metrics.py enrich \
+            --artifacts artifacts \
+            --jobs-tsv jobs.tsv \
+            --dest "data/$RESULTS_DIR"
+
+      - name: Push Results
+        if: ${{ !inputs.report_only }}
+        working-directory: data
+        run: |
+          git add -A results
+          if git diff --cached --quiet; then
+            echo "no results to commit"
+            exit 0
+          fi
+          git commit -q -m "Add benchmark results for run ${GITHUB_RUN_ID} attempt ${GITHUB_RUN_ATTEMPT}"
+          for attempt in 1 2 3; do
+            git push -q origin "HEAD:$DATA_BRANCH" && exit 0
+            echo "push failed (attempt $attempt), rebasing"
+            git pull -q --rebase origin "$DATA_BRANCH" || true
+          done
+          exit 1
+
+      - name: Generate Report
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q -r main/benchmark/requirements.txt
+          "$RUNNER_TEMP/venv/bin/python" main/benchmark/report.py \
+            --results data/results \
+            --out data/report.html \
+            --summary-md summary.md
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push Report
+        working-directory: data
+        run: |
+          git add report.html
+          if git diff --cached --quiet; then
+            echo "report unchanged"
+            exit 0
+          fi
+          git commit -q -m "Update benchmark report (run ${GITHUB_RUN_ID} attempt ${GITHUB_RUN_ATTEMPT})"
+          for attempt in 1 2 3; do
+            git push -q origin "HEAD:$DATA_BRANCH" && exit 0
+            echo "push failed (attempt $attempt), rebasing"
+            git pull -q --rebase origin "$DATA_BRANCH" || true
+          done
+          exit 1
+
+      - name: Upload Report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: benchmark-report-${{ github.run_id }}
+          path: data/report.html
+          retention-days: 90

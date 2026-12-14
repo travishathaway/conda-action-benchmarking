@@ -1,0 +1,102 @@
+# Curated conda-build tests for the Rosetta vs Intel macOS benchmark.
+#
+# Validated against conda/conda-build@8816fc2c77e673fbf2c68ee8f88136f32ea69d92.
+# One pytest node ID per line; blank lines and lines starting with '#' are ignored.
+#
+# Each section is run with the same marker expression conda-build CI uses for
+# that group ("serial and not benchmark" / "not serial and not benchmark"), so
+# an ID placed in the wrong section is deselected rather than run twice.
+# select_tests.py drops IDs that do not exist at the checked-out SHA and records
+# them in the per-job JSON instead of failing the job.
+#
+# Functions whose parametrization differs by platform (for example the
+# variants_conda_build_sysroot fixture, which yields two params on macOS and one
+# elsewhere) are listed without a [param] suffix so every param is selected.
+#
+# tests/test_codesigned.py is intentionally absent: it only verifies Windows stub
+# .exe signatures and always skips on macOS.
+
+[serial]
+# Package builds from tests/test-recipes/metadata (api.build end to end).
+tests/test_api_build.py::test_recipe_builds[osx_rpath]
+tests/test_api_build.py::test_recipe_builds[osx_is_app]
+tests/test_api_build.py::test_recipe_builds[binary_has_prefix_files_list]
+tests/test_api_build.py::test_recipe_builds[has_prefix_files]
+tests/test_api_build.py::test_recipe_builds[entry_points]
+tests/test_api_build.py::test_recipe_builds[entry_points_have_prefix]
+tests/test_api_build.py::test_recipe_builds[python_build_run]
+tests/test_api_build.py::test_recipe_builds[python_run]
+tests/test_api_build.py::test_recipe_builds[numpy_build_run]
+tests/test_api_build.py::test_recipe_builds[build_env]
+tests/test_api_build.py::test_recipe_builds[symlinks]
+tests/test_api_build.py::test_recipe_builds[patch]
+tests/test_api_build.py::test_recipe_builds[source_git]
+tests/test_api_build.py::test_recipe_builds[jinja2]
+tests/test_api_build.py::test_recipe_builds[noarch_generic]
+tests/test_api_build.py::test_recipe_builds[test_source_files]
+tests/test_api_build.py::test_recipe_builds[fix_permissions]
+tests/test_api_build.py::test_recipe_builds[libarchive]
+tests/test_api_build.py::test_python_version_independent
+# C/C++ toolchain via cmake + compiler('c') / compiler('cxx').
+tests/test_api_build.py::test_cmake_generator
+tests/test_api_build.py::test_early_abort
+tests/test_api_build.py::test_build_with_no_activate_does_not_activate
+tests/test_api_build.py::test_copy_read_only_file_with_xattr
+tests/test_api_build.py::test_env_creation_fail_exits_build
+tests/test_metadata.py::test_build_bootstrap_env_by_name
+
+[parallel]
+# Compiled executables, Mach-O linkage, rpath and overlinking.
+tests/test_api_build.py::test_rpath_unix
+tests/test_api_build.py::test_overlinking_detection
+tests/test_api_build.py::test_overlinking_detection_ignore_patterns
+tests/test_api_build.py::test_overdepending_detection
+tests/test_api_build.py::test_macos_tbd_handling
+tests/test_api_build.py::test_clean_rpaths
+tests/test_api_build.py::test_binary_has_prefix_files
+tests/test_api_build.py::test_detect_binary_files_with_prefix
+tests/test_api_build.py::test_append_python_app_osx
+tests/test_post.py::test_rpath_symlink
+tests/test_post.py::test_duplicate_rpath_macos
+tests/test_post.py::test_fix_shebang
+tests/test_post.py::test_compile_missing_pyc
+tests/test_post.py::test_postlink_script_in_output_explicit
+tests/test_post.py::test_pypi_installer_metadata
+tests/test_post.py::test_file_hash
+# Package builds.
+tests/test_api_build.py::test_noarch_python_1
+tests/test_api_build.py::test_run_exports
+tests/test_api_build.py::test_requirements_txt_for_run_reqs
+tests/test_api_build.py::test_info_files_json
+tests/test_api_build.py::test_skip_compile_pyc
+tests/test_api_build.py::test_numpy_xx
+tests/test_api_build.py::test_python_xx
+tests/test_api_build.py::test_downstream_tests
+tests/test_api_build.py::test_symlink_dirs_in_always_include_files
+tests/test_api_build.py::test_build_script_permissions
+tests/test_subpackages.py::test_subpackage_recipes[copying_files]
+tests/test_subpackages.py::test_subpackage_recipes[python_test_dep]
+tests/test_subpackages.py::test_subpackage_recipes[noarch_subpackage]
+tests/test_subpackages.py::test_intradependencies
+tests/test_subpackages.py::test_python_line_up_with_compiled_lib
+# conda-build test (api.test).
+tests/test_api_test.py::test_package_test
+tests/test_api_test.py::test_package_test_without_recipe_in_package
+tests/test_api_test.py::test_package_with_jinja2_does_not_redownload_source
+tests/test_api_test.py::test_api_extra_dep
+# Render / metadata.
+tests/test_api_render.py::test_render_need_download
+tests/test_api_render.py::test_get_output_file_paths
+tests/test_api_render.py::test_resolved_packages_recipe
+tests/test_api_render.py::test_host_entries_finalized
+tests/test_api_render.py::test_pin_depends
+tests/test_api_render.py::test_transitive_subpackage_dependency
+tests/test_api_render.py::test_noarch_with_platform_deps
+tests/test_api_render.py::test_cross_info_index_platform
+tests/test_api_render.py::test_run_exports_with_pin_compatible_in_subpackages
+tests/test_metadata.py::test_native_compiler_metadata
+tests/test_metadata.py::test_native_stdlib_metadata
+tests/test_metadata.py::test_compiler_metadata_cross_compiler
+tests/test_metadata.py::test_get_selectors
+tests/test_metadata.py::test_hash_build_id
+tests/test_metadata.py::test_build_bootstrap_env_by_path
