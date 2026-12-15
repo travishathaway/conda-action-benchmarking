@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="25" time="396.289" timestamp="2026-12-15T09:13:06.725485+00:00" hostname="iad01-ar513-144ace74-537d-4c11-82ec-be5db9a21ce8-B646F52934A9.local"><testcase classname="tests.test_api_build" name="test_recipe_builds[osx_rpath]" time="90.978"><failure message="conda.CondaMultiError: [Errno 17] File exists: '/Users/runner/conda_pkgs_dir/cctools-1010.6-h21391e3_2'">Traceback (most recent call last):
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 344, in from_call
+    result: TResult | None = func()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 246, in &lt;lambda&gt;
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/logging.py", line 850, in pytest_runtest_call
+    yield
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/capture.py", line 900, in pytest_runtest_call
+    return (yield)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/skipping.py", line 263, in pytest_runtest_call
+    return (yield)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 178, in pytest_runtest_call
+    item.runtest()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/python.py", line 1671, in runtest
+    self.ihook.pytest_pyfunc_call(pyfuncitem=self)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/python.py", line 157, in pytest_pyfunc_call
+    result = testfunction(**testargs)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/tests/test_api_build.py", line 168, in test_recipe_builds
+    api.build(str(recipe), config=testing_config)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/api.py", line 242, in build
+    return build_tree(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 3700, in build_tree
+    packages_from_this = build(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 2477, in build
+    create_build_envs(top_level_pkg, notest)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 2319, in create_build_envs
+    environ.create_env(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/environ.py", line 1182, in create_env
+    _execute_actions(prefix, precs)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/environ.py", line 1450, in _execute_actions
+    progressive_fetch_extract.execute()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/package_cache_data.py", line 1026, in execute
+    raise CondaMultiError(not_cancelled)
+conda.CondaMultiError: [Errno 17] File exists: '/Users/runner/conda_pkgs_dir/cctools-1010.6-h21391e3_2'</failure></testcase><testcase classname="tests.test_api_build" name="test_recipe_builds[entry_points]" time="184.837" /><testcase classname="tests.test_api_build" name="test_recipe_builds[binary_has_prefix_files_list]" time="181.459" /><testcase classname="tests.test_api_build" name="test_recipe_builds[python_build_run]" time="178.598" /><testcase classname="tests.test_api_build" name="test_recipe_builds[osx_is_app]" time="110.761" /><testcase classname="tests.test_api_build" name="test_recipe_builds[python_run]" time="28.689" /><testcase classname="tests.test_api_build" name="test_recipe_builds[has_prefix_files]" time="46.222" /><testcase classname="tests.test_api_build" name="test_recipe_builds[entry_points_have_prefix]" time="81.506" /><testcase classname="tests.test_api_build" name="test_recipe_builds[numpy_build_run]" time="74.303" /><testcase classname="tests.test_api_build" name="test_recipe_builds[build_env]" time="40.234" /><testcase classname="tests.test_api_build" name="test_recipe_builds[symlinks]" time="24.955" /><testcase classname="tests.test_api_build" name="test_recipe_builds[jinja2]" time="31.267" /><testcase classname="tests.test_api_build" name="test_recipe_builds[noarch_generic]" time="13.776" /><testcase classname="tests.test_api_build" name="test_recipe_builds[patch]" time="5.280" /><testcase classname="tests.test_api_build" name="test_recipe_builds[fix_permissions]" time="5.486" /><testcase classname="tests.test_api_build" name="test_recipe_builds[libarchive]" time="27.796" /><testcase classname="tests.test_api_build" name="test_python_version_independent" time="54.913" /><testcase classname="tests.test_api_build" name="test_recipe_builds[source_git]" time="27.496" /><testcase classname="tests.test_api_build" name="test_recipe_builds[test_source_files]" time="26.376" /><testcase classname="tests.test_api_build" name="test_cmake_generator[3.10-64]" time="60.183" /><testcase classname="tests.test_api_build" name="test_build_with_no_activate_does_not_activate" time="52.805" /><testcase classname="tests.test_api_build" name="test_copy_read_only_file_with_xattr" time="5.263" /><testcase classname="tests.test_api_build" name="test_early_abort" time="33.123" /><testcase classname="tests.test_metadata" name="test_build_bootstrap_env_by_name" time="24.630" /><testcase classname="tests.test_api_build" name="test_env_creation_fail_exits_build" time="24.731" /></testsuite></testsuites>

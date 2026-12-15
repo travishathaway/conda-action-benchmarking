@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="2" tests="105" time="1043.331" timestamp="2026-12-15T09:09:38.967263+00:00" hostname="iad01-dz249-98d8d6b0-9273-4bcc-bc1a-3b29e5558cd5-9A91D3EA32D4.local"><testcase classname="tests.test_api_build" name="test_rpath_unix[default MACOSX_DEPLOYMENT_TARGET]" time="229.373"><failure message="conda.CondaMultiError: The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/derb'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/genbrk'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/gencfu'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/gencnval'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/gendict'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/genrb'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/icu-config'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/icuexportdata'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/icuinfo'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/makeconv'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'bin/pkgdata'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'lib/icu/73.1/Makefile.inc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'lib/icu/73.1/pkgdata.inc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'lib/icu/Makefile.inc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'lib/icu/pkgdata.inc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'lib/libicudata.a'&#10;has an incorrect size.&#10;  reported size: 31999240 bytes&#10;  actual size: 15335424 bytes&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'share/man/man8/genccode.8'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'share/man/man8/gencmn.8'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'share/man/man8/gensprep.8'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0&#10;appears to be corrupted. The path 'share/man/man8/icupkg.8'&#10;specified in the package manifest cannot be found.">Traceback (most recent call last):
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 344, in from_call
+    result: TResult | None = func()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 246, in &lt;lambda&gt;
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/logging.py", line 850, in pytest_runtest_call
+    yield
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/capture.py", line 900, in pytest_runtest_call
+    return (yield)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/skipping.py", line 263, in pytest_runtest_call
+    return (yield)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 178, in pytest_runtest_call
+    item.runtest()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/python.py", line 1671, in runtest
+    self.ihook.pytest_pyfunc_call(pyfuncitem=self)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/python.py", line 157, in pytest_pyfunc_call
+    result = testfunction(**testargs)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/tests/test_api_build.py", line 870, in test_rpath_unix
+    api.build(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/api.py", line 242, in build
+    return build_tree(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 3700, in build_tree
+    packages_from_this = build(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 2769, in build
+    environ.create_env(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/environ.py", line 1182, in create_env
+    _execute_actions(prefix, precs)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/environ.py", line 1452, in _execute_actions
+    unlink_link_transaction.execute()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/link.py", line 363, in execute
+    self.verify()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/common/io.py", line 110, in decorated
+    return f(*args, **kwds)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/link.py", line 316, in verify
+    maybe_raise(CondaMultiError(exceptions), context)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/exceptions.py", line 1710, in maybe_raise
+    raise error
+conda.CondaMultiError: The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/derb'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/genbrk'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/gencfu'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/gencnval'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/gendict'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/genrb'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/icu-config'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/icuexportdata'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/icuinfo'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/makeconv'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'bin/pkgdata'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'lib/icu/73.1/Makefile.inc'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'lib/icu/73.1/pkgdata.inc'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'lib/icu/Makefile.inc'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'lib/icu/pkgdata.inc'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'lib/libicudata.a'
+has an incorrect size.
+  reported size: 31999240 bytes
+  actual size: 15335424 bytes
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'share/man/man8/genccode.8'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'share/man/man8/gencmn.8'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'share/man/man8/gensprep.8'
+specified in the package manifest cannot be found.
+
+The package for icu located at /Users/runner/conda_pkgs_dir/icu-73.1-hcec6c5f_0
+appears to be corrupted. The path 'share/man/man8/icupkg.8'
+specified in the package manifest cannot be found.</failure></testcase><testcase classname="tests.test_post" name="test_postlink_script_in_output_explicit" time="39.760" /><testcase classname="tests.test_api_build" name="test_detect_binary_files_with_prefix" time="58.038" /><testcase classname="tests.test_api_build" name="test_overdepending_detection[default MACOSX_DEPLOYMENT_TARGET]" time="227.929"><failure message="SystemExit: 1">Traceback (most recent call last):
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/path_actions.py", line 1494, in _finish_extract
+    raw_index_json = read_index_json(self.target_full_path)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/gateways/disk/read.py", line 104, in read_index_json
+    with open_utf8(join(extracted_package_directory, "info", "index.json")) as fi:
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/common/compat.py", line 63, in open_utf8
+    return builtins.open(
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/runner/conda_pkgs_dir/tapi-1100.0.11-h1527ee5_1/info/index.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 344, in from_call
+    result: TResult | None = func()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 246, in &lt;lambda&gt;
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/logging.py", line 850, in pytest_runtest_call
+    yield
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/capture.py", line 900, in pytest_runtest_call
+    return (yield)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/skipping.py", line 263, in pytest_runtest_call
+    return (yield)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 178, in pytest_runtest_call
+    item.runtest()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/python.py", line 1671, in runtest
+    self.ihook.pytest_pyfunc_call(pyfuncitem=self)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/python.py", line 157, in pytest_pyfunc_call
+    result = testfunction(**testargs)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/tests/test_api_build.py", line 1861, in test_overdepending_detection
+    api.build(recipe, config=testing_config, variants=variants_conda_build_sysroot)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/api.py", line 242, in build
+    return build_tree(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 3700, in build_tree
+    packages_from_this = build(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 2477, in build
+    create_build_envs(top_level_pkg, notest)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 2319, in create_build_envs
+    environ.create_env(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/environ.py", line 1182, in create_env
+    _execute_actions(prefix, precs)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/environ.py", line 1450, in _execute_actions
+    progressive_fetch_extract.execute()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/package_cache_data.py", line 999, in execute
+    process_extract_action._finish_extract()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/path_actions.py", line 1503, in _finish_extract
+    sys.exit(1)
+SystemExit: 1</failure></testcase><testcase classname="tests.test_post" name="test_pypi_installer_metadata" time="175.313" /><testcase classname="tests.test_api_build" name="test_append_python_app_osx" time="309.458" /><testcase classname="tests.test_post" name="test_file_hash" time="0.671" /><testcase classname="tests.test_api_build" name="test_noarch_python_1" time="89.095" /><testcase classname="tests.test_api_build" name="test_overdepending_detection[override MACOSX_DEPLOYMENT_TARGET]" time="89.179" /><testcase classname="tests.test_api_build" name="test_rpath_unix[override MACOSX_DEPLOYMENT_TARGET]" time="159.810" /><testcase classname="tests.test_api_build" name="test_run_exports" time="68.061" /><testcase classname="tests.test_api_build" name="test_macos_tbd_handling[default MACOSX_DEPLOYMENT_TARGET]" time="48.269" /><testcase classname="tests.test_api_build" name="test_macos_tbd_handling[override MACOSX_DEPLOYMENT_TARGET]" time="45.489" /><testcase classname="tests.test_post" name="test_rpath_symlink" time="204.294" /><testcase classname="tests.test_api_build" name="test_requirements_txt_for_run_reqs" time="42.013" /><testcase classname="tests.test_api_build" name="test_overlinking_detection[default MACOSX_DEPLOYMENT_TARGET]" time="118.374" /><testcase classname="tests.test_api_build" name="test_clean_rpaths" time="93.018" /><testcase classname="tests.test_api_build" name="test_info_files_json" time="0.003"><skipped type="pytest.skip" message="This test does not run on Github Actions yet. We will need to adjust where to look for the pkgs. The github action for setup-miniconda sets pkg_dirs to conda_pkgs_dir.">/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/tests/test_api_build.py:1080: This test does not run on Github Actions yet. We will need to adjust where to look for the pkgs. The github action for setup-miniconda sets pkg_dirs to conda_pkgs_dir.</skipped></testcase><testcase classname="tests.test_api_build" name="test_skip_compile_pyc" time="63.565" /><testcase classname="tests.test_api_build" name="test_numpy_xx" time="24.522" /><testcase classname="tests.test_api_build" name="test_python_xx" time="10.836" /><testcase classname="tests.test_api_build" name="test_binary_has_prefix_files" time="37.930" /><testcase classname="tests.test_api_build" name="test_overlinking_detection[override MACOSX_DEPLOYMENT_TARGET]" time="49.746" /><testcase classname="tests.test_api_build" name="test_downstream_tests" time="38.600" /><testcase classname="tests.test_subpackages" name="test_subpackage_recipes[noarch_subpackage]" time="16.156" /><testcase classname="tests.test_api_build" name="test_symlink_dirs_in_always_include_files" time="34.777" /><testcase classname="tests.test_api_build" name="test_overlinking_detection_ignore_patterns[default MACOSX_DEPLOYMENT_TARGET]" time="54.531" /><testcase classname="tests.test_subpackages" name="test_intradependencies" time="124.033" /><testcase classname="tests.test_post" name="test_duplicate_rpath_macos" time="67.775" /><testcase classname="tests.test_api_build" name="test_build_script_permissions" time="36.150" /><testcase classname="tests.test_api_build" name="test_overlinking_detection_ignore_patterns[override MACOSX_DEPLOYMENT_TARGET]" time="48.650" /><testcase classname="tests.test_subpackages" name="test_subpackage_recipes[copying_files]" time="127.933" /><testcase classname="tests.test_post" name="test_fix_shebang" time="0.143" /><testcase classname="tests.test_post" name="test_compile_missing_pyc" time="0.001"><skipped type="pytest.skip" message="Python 3.10+, py_compile terminates once it finds an invalid file">/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/tests/test_post.py:25: Python 3.10+, py_compile terminates once it finds an invalid file</skipped></testcase><testcase classname="tests.test_api_render" name="test_cross_info_index_platform" time="0.290" /><testcase classname="tests.test_api_render" name="test_run_exports_with_pin_compatible_in_subpackages" time="10.261" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[win-x86_64-2.7-compilers0]" time="0.180" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[win-x86_64-3.1-compilers1]" time="0.191" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[win-x86_64-3.2-compilers2]" time="0.343" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[win-x86_64-3.3-compilers3]" time="0.465" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[win-x86_64-3.4-compilers4]" time="0.240" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[win-x86_64-3.5-compilers5]" time="0.235" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[win-x86_64-3.6-compilers6]" time="0.191" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[win-x86_64-3.14-compilers7]" time="0.245" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[linux-32-3.12-compilers8]" time="0.320" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[linux-64-3.12-compilers9]" time="0.416" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[osx-32-3.12-compilers10]" time="0.290" /><testcase classname="tests.test_metadata" name="test_native_compiler_metadata[osx-64-3.12-compilers11]" time="0.233" /><testcase classname="tests.test_metadata" name="test_native_stdlib_metadata[linux-64-sysroot-2.12]" time="0.304" /><testcase classname="tests.test_metadata" name="test_native_stdlib_metadata[linux-aarch64-sysroot-2.17]" time="0.179" /><testcase classname="tests.test_metadata" name="test_native_stdlib_metadata[osx-64-macosx_deployment_target-10.13]" time="0.169" /><testcase classname="tests.test_metadata" name="test_native_stdlib_metadata[osx-arm64-macosx_deployment_target-11.0]" time="0.204" /><testcase classname="tests.test_metadata" name="test_compiler_metadata_cross_compiler" time="0.022" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-emscripten-wasm32-expected0]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-wasi-wasm32-expected1]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-freebsd-64-expected2]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-linux-32-expected3]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-linux-64-expected4]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-linux-aarch64-expected5]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-linux-armv6l-expected6]" time="0.006" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-linux-armv7l-expected7]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-linux-ppc64-expected8]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-linux-ppc64le-expected9]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-linux-riscv64-expected10]" time="0.148" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-linux-s390x-expected11]" time="0.004" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-osx-64-expected12]" time="0.006" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-osx-arm64-expected13]" time="0.010" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-win-32-expected14]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-win-64-expected15]" time="0.004" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-win-arm64-expected16]" time="0.006" /><testcase classname="tests.test_metadata" name="test_get_selectors[0-zos-z-expected17]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-emscripten-wasm32-expected0]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-wasi-wasm32-expected1]" time="0.006" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-freebsd-64-expected2]" time="0.004" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-linux-32-expected3]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-linux-64-expected4]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-linux-aarch64-expected5]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-linux-armv6l-expected6]" time="0.085" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-linux-armv7l-expected7]" time="0.006" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-linux-ppc64-expected8]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-linux-ppc64le-expected9]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-linux-riscv64-expected10]" time="0.004" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-linux-s390x-expected11]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-osx-64-expected12]" time="0.004" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-osx-arm64-expected13]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-win-32-expected14]" time="0.004" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-win-64-expected15]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-win-arm64-expected16]" time="0.005" /><testcase classname="tests.test_metadata" name="test_get_selectors[1-zos-z-expected17]" time="0.005" /><testcase classname="tests.test_metadata" name="test_hash_build_id" time="0.047" /><testcase classname="tests.test_metadata" name="test_build_bootstrap_env_by_path" time="66.445" /><testcase classname="tests.test_api_render" name="test_render_need_download" time="6.472" /><testcase classname="tests.test_api_render" name="test_get_output_file_paths" time="1.346" /><testcase classname="tests.test_api_render" name="test_resolved_packages_recipe" time="19.138" /><testcase classname="tests.test_subpackages" name="test_python_line_up_with_compiled_lib[_line_up_python_compiled_libs]" time="150.794" /><testcase classname="tests.test_api_render" name="test_host_entries_finalized" time="34.122" /><testcase classname="tests.test_api_render" name="test_pin_depends" time="3.431" /><testcase classname="tests.test_api_render" name="test_transitive_subpackage_dependency" time="19.524" /><testcase classname="tests.test_api_render" name="test_noarch_with_platform_deps" time="201.829" /><testcase classname="tests.test_subpackages" name="test_subpackage_recipes[python_test_dep]" time="169.306" /><testcase classname="tests.test_subpackages" name="test_python_line_up_with_compiled_lib[_line_up_python_compiled_libs_top_level_same_name_output]" time="22.444" /><testcase classname="tests.test_api_test" name="test_package_test" time="73.353" /><testcase classname="tests.test_api_test" name="test_package_test_without_recipe_in_package" time="12.246" /><testcase classname="tests.test_api_test" name="test_package_with_jinja2_does_not_redownload_source" time="33.295" /><testcase classname="tests.test_api_test" name="test_api_extra_dep" time="45.593" /></testsuite></testsuites>

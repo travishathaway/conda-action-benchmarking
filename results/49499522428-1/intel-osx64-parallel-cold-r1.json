@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "run_id": "49499522428",
+  "run_attempt": 1,
+  "dispatched_at": "2026-12-15T08:39:37Z",
+  "conda_build_sha": "8816fc2c77e673fbf2c68ee8f88136f32ea69d92",
+  "config": "intel-osx64",
+  "runner_label": "macos-15-intel",
+  "group": "parallel",
+  "suite": "curated",
+  "cache_mode": "cold",
+  "cache_hit": false,
+  "rep": 1,
+  "label": "intel-osx64-parallel-cold-r1",
+  "job_name": "bench intel-osx64 parallel cold r1",
+  "arch": {
+    "machine": "x86_64",
+    "translated": 0,
+    "conda_subdir": "osx-64",
+    "python_file": "Mach-O 64-bit executable x86_64",
+    "expected": {
+      "machine": "x86_64",
+      "translated": 0,
+      "conda_subdir": "osx-64"
+    },
+    "verified": true
+  },
+  "resources": {
+    "ncpu": 4,
+    "memsize": 15032385536,
+    "cpu_brand": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+    "macos_version": "15.8.3 (24H241)",
+    "image_os": "macos15",
+    "image_version": "20261207.0896.2",
+    "cpu_count": 4,
+    "xdist_workers": 4
+  },
+  "versions": {
+    "python": "3.10.22",
+    "conda": "26.7.1",
+    "conda_build": "26.7.2.dev48"
+  },
+  "phases": {
+    "checkout": 24.0,
+    "rosetta": null,
+    "cache_restore": null,
+    "setup_miniconda": 92.0,
+    "sdk": 49.0,
+    "conda_install": 296.0,
+    "install_self": 5.0,
+    "verify": 21.0,
+    "select": 21.0,
+    "tests": 1050.0
+  },
+  "setup_seconds": 508.0,
+  "test_seconds": 1050.0,
+  "pytest_exit_code": 1,
+  "counts": {
+    "passed": 101,
+    "failed": 2,
+    "skipped": 2,
+    "error": 0,
+    "xfailed": 0
+  },
+  "junit_file": "intel-osx64-parallel-cold-r1.junit.xml",
+  "selection": {
+    "group": "parallel",
+    "marker": "not serial and not benchmark",
+    "requested": 50,
+    "found": 50,
+    "missing": [],
+    "selected_tests": 105,
+    "deselected_by_marker": []
+  },
+  "job_started_at": "2026-12-15T09:00:53Z",
+  "job_completed_at": "2026-12-15T09:27:14Z",
+  "job_seconds": 1581.0
+}
