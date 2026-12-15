@@ -57,7 +57,7 @@ All dispatches share the concurrency group `benchmark`, so only one run is activ
 
 ## Reading the report
 
-Download the `benchmark-report-<run_id>` artifact, or check out `report.html` from the `benchmark-results` branch. It is a single self-contained file that works offline: the charts are interactive Plotly figures, and plotly.js is embedded in the page, which makes the file about 5 MB. Use the selector at the top to switch between conda-build SHAs. It starts on the SHA dispatched most recently.
+The latest report is published at **https://travishathaway.github.io/conda-action-benchmarking/**. You can also download the `benchmark-report-<run_id>` artifact, or check out `report.html` from the `benchmark-results` branch. It is a single self-contained file that works offline: the charts are interactive Plotly figures, and plotly.js is embedded in the page, which makes the file about 5 MB. Use the selector at the top to switch between conda-build SHAs. It starts on the SHA dispatched most recently.
 
 ### Key findings
 
@@ -95,6 +95,15 @@ This section answers the main question: how much slower or faster is Rosetta tha
   - Abnormal pytest exits (exit code ≥ 2).
   - Jobs missing timing data. These are only left out of the metric that is missing.
 
+## GitHub Pages
+
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes `report.html` from the `benchmark-results` branch as the site's `index.html`. It runs:
+
+- **after every run of the benchmark workflow.** The collect job's push uses `GITHUB_TOKEN`, and those pushes don't trigger workflows, so a push trigger wouldn't fire.
+- **when started by hand** from **Actions → Deploy report to GitHub Pages → Run workflow**. Use this after pushing to `benchmark-results` yourself.
+
+One-time setup: go to **Settings → Pages** and set **Source** to **GitHub Actions**. With `report_only=true`, the benchmark workflow just regenerates the report, so that dispatch also redeploys the site.
+
 ## Data branch layout
 
 `benchmark-results` is an orphan branch. Only the `collect` job writes to it.
@@ -124,7 +133,8 @@ Per-job JSON (`schema_version: 1`) contains:
 
 | path | purpose |
 |---|---|
-| `.github/workflows/benchmark.yml` | the workflow |
+| `.github/workflows/benchmark.yml` | the benchmark workflow |
+| `.github/workflows/pages.yml` | publishes the latest report to GitHub Pages |
 | `benchmark/curated-tests.txt` | curated node IDs, split into `[serial]` and `[parallel]` |
 | `benchmark/select_tests.py` | resolves curated IDs against the checked-out SHA and drops any that are unknown, so pytest doesn't abort |
 | `benchmark/collect_metrics.py` | `job`: writes the per-job JSON; `enrich`: adds API job timings in `collect` |

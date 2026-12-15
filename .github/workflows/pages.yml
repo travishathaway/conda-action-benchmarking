@@ -1,0 +1,70 @@
+name: Deploy report to GitHub Pages
+
+# Publishes report.html from the benchmark-results branch as the site's index page.
+# Pushes made with GITHUB_TOKEN do not trigger workflows, so this runs after each
+# benchmark workflow run (which commits the report) instead of on push.
+
+permissions:
+  contents: read  # Check out the benchmark-results branch.
+
+on:
+  workflow_run:
+    workflows: [Rosetta macOS benchmark]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  # Let an in-progress deployment finish; queue the next one.
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # A cancelled or failed benchmark run may still have pushed a report, so only skip
+    # runs that never got as far as the collect job.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Report
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: benchmark-results
+          path: data
+          sparse-checkout: report.html
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Build Site
+        run: |
+          if [ ! -f data/report.html ]; then
+            echo "::error::report.html not found on the benchmark-results branch; run the benchmark workflow first"
+            exit 1
+          fi
+          mkdir -p site
+          cp data/report.html site/index.html
+          touch site/.nojekyll
+          echo "report commit: $(git -C data rev-parse --short HEAD)"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write  # Deploy to GitHub Pages.
+      id-token: write  # Verify the deployment originates from this workflow.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
