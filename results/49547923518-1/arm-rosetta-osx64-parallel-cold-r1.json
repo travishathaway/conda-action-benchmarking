@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "run_id": "49547923518",
+  "run_attempt": 1,
+  "dispatched_at": "2026-12-15T13:11:29Z",
+  "conda_build_sha": "8816fc2c77e673fbf2c68ee8f88136f32ea69d92",
+  "config": "arm-rosetta-osx64",
+  "runner_label": "macos-15",
+  "group": "parallel",
+  "suite": "curated",
+  "cache_mode": "cold",
+  "cache_hit": false,
+  "rep": 1,
+  "label": "arm-rosetta-osx64-parallel-cold-r1",
+  "job_name": "bench arm-rosetta-osx64 parallel cold r1",
+  "arch": {
+    "machine": "x86_64",
+    "translated": 1,
+    "conda_subdir": "osx-64",
+    "python_file": "Mach-O 64-bit executable x86_64",
+    "expected": {
+      "machine": "x86_64",
+      "translated": 1,
+      "conda_subdir": "osx-64"
+    },
+    "verified": true
+  },
+  "resources": {
+    "ncpu": 3,
+    "memsize": 7516192768,
+    "cpu_brand": "Apple M1 (Virtual)",
+    "macos_version": "15.8.3 (24H241)",
+    "image_os": "macos15",
+    "image_version": "20261207.0585.1",
+    "cpu_count": 3,
+    "xdist_workers": 3
+  },
+  "versions": {
+    "python": "3.10.22",
+    "conda": "26.7.1",
+    "conda_build": "26.7.2.dev48"
+  },
+  "phases": {
+    "checkout": 6.0,
+    "rosetta": 4.0,
+    "cache_restore": null,
+    "setup_miniconda": 60.0,
+    "sdk": 18.0,
+    "conda_install": 167.0,
+    "install_self": 19.0,
+    "verify": 46.0,
+    "select": 21.0,
+    "tests": 1423.0
+  },
+  "setup_seconds": 341.0,
+  "test_seconds": 1423.0,
+  "pytest_exit_code": 0,
+  "counts": {
+    "passed": 103,
+    "failed": 0,
+    "skipped": 2,
+    "error": 0,
+    "xfailed": 0
+  },
+  "junit_file": "arm-rosetta-osx64-parallel-cold-r1.junit.xml",
+  "selection": {
+    "group": "parallel",
+    "marker": "not serial and not benchmark",
+    "requested": 50,
+    "found": 50,
+    "missing": [],
+    "selected_tests": 105,
+    "deselected_by_marker": []
+  },
+  "job_started_at": "2026-12-15T13:11:50Z",
+  "job_completed_at": "2026-12-15T13:41:32Z",
+  "job_seconds": 1782.0
+}

@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="25" time="468.956" timestamp="2026-12-15T13:21:27.714200+00:00" hostname="sjc20-av646-1edc3f4f-8141-4112-88e6-f75d84587a1f-169355BF2675.local"><testcase classname="tests.test_api_build" name="test_recipe_builds[osx_rpath]" time="136.226" /><testcase classname="tests.test_api_build" name="test_recipe_builds[python_build_run]" time="148.154"><failure message="conda.CondaMultiError: The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/_validate_pyproject/fastjsonschema_exceptions.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/_validate_pyproject/fastjsonschema_validations.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/_validate_pyproject/formats.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/distutils.schema.json'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/expand.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/pyprojecttoml.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/setupcfg.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/setuptools.schema.json'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__init__.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/__init__.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/contexts.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/environment.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/fixtures.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/mod_with_constant.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/namespaces.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/script-with-bom.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/server.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_archive_util.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_bdist_deprecations.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_bdist_egg.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_bdist_wheel.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_build.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_build_clib.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_build_ext.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_build_meta.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_build_py.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_config_discovery.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_core_metadata.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_depends.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_develop.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_dist.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_dist_info.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_distutils_adoption.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_easy_install.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_editable_install.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_egg_info.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_extern.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_find_packages.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_find_py_modules.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_glob.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_install_scripts.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_logging.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_manifest.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_namespaces.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_packageindex.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_sandbox.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_sdist.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_setopt.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_setuptools.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_shutil_wrapper.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_unicode_utils.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_virtualenv.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_warnings.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_wheel.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_windows_wrappers.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/text.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/textwrap.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/compat/__init__.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/compat/__pycache__/__init__.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/compat/__pycache__/py39.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/compat/py39.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__init__.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/__init__.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/test_apply_pyprojecttoml.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/test_expand.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/test_pyprojecttoml.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/test_pyprojecttoml_dynamic_deps.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/test_setupcfg.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/downloads/__init__.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/downloads/__pycache__/__init__.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/downloads/__pycache__/preload.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/downloads/preload.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/setupcfg_examples.txt'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/test_apply_pyprojecttoml.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/test_expand.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/test_pyprojecttoml.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/test_pyprojecttoml_dynamic_deps.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/test_setupcfg.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/contexts.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/environment.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/fixtures.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/indexes/test_links_priority/external.html'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/indexes/test_links_priority/simple/foobar/index.html'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/__init__.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/__pycache__/__init__.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/__pycache__/helpers.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/__pycache__/test_pip_install_sdist.cpython-310.pyc'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/helpers.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/test_pip_install_sdist.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/mod_with_constant.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/namespaces.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/script-with-bom.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/server.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_archive_util.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_bdist_deprecations.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_bdist_egg.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_bdist_wheel.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_build.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_build_clib.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_build_ext.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_build_meta.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_build_py.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_config_discovery.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_core_metadata.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_depends.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_develop.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_dist.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_dist_info.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_distutils_adoption.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_easy_install.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_editable_install.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_egg_info.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_extern.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_find_packages.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_find_py_modules.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_glob.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_install_scripts.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_logging.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_manifest.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_namespaces.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_packageindex.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_sandbox.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_sdist.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_setopt.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_setuptools.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_shutil_wrapper.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_unicode_utils.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_virtualenv.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_warnings.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_wheel.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_windows_wrappers.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/text.py'&#10;specified in the package manifest cannot be found.&#10;&#10;The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0&#10;appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/textwrap.py'&#10;specified in the package manifest cannot be found.">Traceback (most recent call last):
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 344, in from_call
+    result: TResult | None = func()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 246, in &lt;lambda&gt;
+    lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/logging.py", line 850, in pytest_runtest_call
+    yield
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/capture.py", line 900, in pytest_runtest_call
+    return (yield)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/skipping.py", line 263, in pytest_runtest_call
+    return (yield)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/runner.py", line 178, in pytest_runtest_call
+    item.runtest()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/python.py", line 1671, in runtest
+    self.ihook.pytest_pyfunc_call(pyfuncitem=self)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/_pytest/python.py", line 157, in pytest_pyfunc_call
+    result = testfunction(**testargs)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/tests/test_api_build.py", line 168, in test_recipe_builds
+    api.build(str(recipe), config=testing_config)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/api.py", line 242, in build
+    return build_tree(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 3715, in build_tree
+    test(pkg, config=metadata.config.copy(), stats=stats)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/build.py", line 3467, in test
+    environ.create_env(
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/environ.py", line 1182, in create_env
+    _execute_actions(prefix, precs)
+  File "/Users/runner/work/conda-action-benchmarking/conda-action-benchmarking/conda-build/conda_build/environ.py", line 1452, in _execute_actions
+    unlink_link_transaction.execute()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/link.py", line 363, in execute
+    self.verify()
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/common/io.py", line 110, in decorated
+    return f(*args, **kwds)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/core/link.py", line 316, in verify
+    maybe_raise(CondaMultiError(exceptions), context)
+  File "/Users/runner/miniconda3/envs/test/lib/python3.10/site-packages/conda/exceptions.py", line 1710, in maybe_raise
+    raise error
+conda.CondaMultiError: The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/_validate_pyproject/fastjsonschema_exceptions.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/_validate_pyproject/fastjsonschema_validations.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/_validate_pyproject/formats.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/distutils.schema.json'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/expand.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/pyprojecttoml.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/setupcfg.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/config/setuptools.schema.json'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__init__.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/__init__.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/contexts.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/environment.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/fixtures.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/mod_with_constant.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/namespaces.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/script-with-bom.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/server.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_archive_util.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_bdist_deprecations.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_bdist_egg.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_bdist_wheel.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_build.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_build_clib.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_build_ext.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_build_meta.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_build_py.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_config_discovery.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_core_metadata.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_depends.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_develop.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_dist.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_dist_info.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_distutils_adoption.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_easy_install.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_editable_install.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_egg_info.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_extern.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_find_packages.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_find_py_modules.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_glob.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_install_scripts.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_logging.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_manifest.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_namespaces.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_packageindex.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_sandbox.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_sdist.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_setopt.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_setuptools.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_shutil_wrapper.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_unicode_utils.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_virtualenv.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_warnings.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_wheel.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/test_windows_wrappers.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/text.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/__pycache__/textwrap.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/compat/__init__.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/compat/__pycache__/__init__.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/compat/__pycache__/py39.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/compat/py39.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__init__.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/__init__.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/test_apply_pyprojecttoml.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/test_expand.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/test_pyprojecttoml.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/test_pyprojecttoml_dynamic_deps.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/__pycache__/test_setupcfg.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/downloads/__init__.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/downloads/__pycache__/__init__.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/downloads/__pycache__/preload.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/downloads/preload.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/setupcfg_examples.txt'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/test_apply_pyprojecttoml.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/test_expand.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/test_pyprojecttoml.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/test_pyprojecttoml_dynamic_deps.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/config/test_setupcfg.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/contexts.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/environment.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/fixtures.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/indexes/test_links_priority/external.html'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/indexes/test_links_priority/simple/foobar/index.html'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/__init__.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/__pycache__/__init__.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/__pycache__/helpers.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/__pycache__/test_pip_install_sdist.cpython-310.pyc'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/helpers.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/integration/test_pip_install_sdist.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/mod_with_constant.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/namespaces.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/script-with-bom.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/server.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_archive_util.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_bdist_deprecations.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_bdist_egg.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_bdist_wheel.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_build.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_build_clib.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_build_ext.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_build_meta.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_build_py.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_config_discovery.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_core_metadata.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_depends.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_develop.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_dist.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_dist_info.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_distutils_adoption.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_easy_install.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_editable_install.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_egg_info.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_extern.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_find_packages.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_find_py_modules.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_glob.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_install_scripts.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_logging.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_manifest.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_namespaces.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_packageindex.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_sandbox.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_sdist.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_setopt.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_setuptools.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_shutil_wrapper.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_unicode_utils.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_virtualenv.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_warnings.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_wheel.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/test_windows_wrappers.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/text.py'
+specified in the package manifest cannot be found.
+
+The package for setuptools located at /Users/runner/conda_pkgs_dir/setuptools-78.1.1-py310hecd8cb5_0
+appears to be corrupted. The path 'lib/python3.10/site-packages/setuptools/tests/textwrap.py'
+specified in the package manifest cannot be found.</failure></testcase><testcase classname="tests.test_api_build" name="test_recipe_builds[binary_has_prefix_files_list]" time="146.934" /><testcase classname="tests.test_api_build" name="test_recipe_builds[entry_points]" time="238.444" /><testcase classname="tests.test_api_build" name="test_recipe_builds[osx_is_app]" time="94.050" /><testcase classname="tests.test_api_build" name="test_recipe_builds[has_prefix_files]" time="112.985" /><testcase classname="tests.test_api_build" name="test_recipe_builds[python_run]" time="66.932" /><testcase classname="tests.test_api_build" name="test_recipe_builds[symlinks]" time="24.280" /><testcase classname="tests.test_api_build" name="test_recipe_builds[numpy_build_run]" time="83.412" /><testcase classname="tests.test_api_build" name="test_recipe_builds[entry_points_have_prefix]" time="77.406" /><testcase classname="tests.test_api_build" name="test_recipe_builds[patch]" time="20.607" /><testcase classname="tests.test_api_build" name="test_recipe_builds[build_env]" time="29.217" /><testcase classname="tests.test_api_build" name="test_recipe_builds[noarch_generic]" time="12.138" /><testcase classname="tests.test_api_build" name="test_recipe_builds[fix_permissions]" time="17.289" /><testcase classname="tests.test_api_build" name="test_recipe_builds[test_source_files]" time="28.136" /><testcase classname="tests.test_api_build" name="test_recipe_builds[libarchive]" time="27.915" /><testcase classname="tests.test_api_build" name="test_recipe_builds[source_git]" time="41.696" /><testcase classname="tests.test_api_build" name="test_recipe_builds[jinja2]" time="66.096" /><testcase classname="tests.test_api_build" name="test_python_version_independent" time="98.317" /><testcase classname="tests.test_api_build" name="test_cmake_generator[3.10-64]" time="93.189" /><testcase classname="tests.test_api_build" name="test_early_abort" time="52.193" /><testcase classname="tests.test_api_build" name="test_build_with_no_activate_does_not_activate" time="43.364" /><testcase classname="tests.test_metadata" name="test_build_bootstrap_env_by_name" time="46.332" /><testcase classname="tests.test_api_build" name="test_env_creation_fail_exits_build" time="43.584" /><testcase classname="tests.test_api_build" name="test_copy_read_only_file_with_xattr" time="8.091" /></testsuite></testsuites>
