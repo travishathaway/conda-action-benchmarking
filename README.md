@@ -57,13 +57,35 @@ All dispatches share the concurrency group `benchmark`, so only one run is activ
 
 ## Reading the report
 
-Download the `benchmark-report-<run_id>` artifact, or check out `report.html` from the `benchmark-results` branch. It is a single self-contained file that works offline. Use the selector at the top to switch between conda-build SHAs. It starts on the SHA dispatched most recently.
+Download the `benchmark-report-<run_id>` artifact, or check out `report.html` from the `benchmark-results` branch. It is a single self-contained file that works offline: the charts are interactive Plotly figures, and plotly.js is embedded in the page, which makes the file about 5 MB. Use the selector at the top to switch between conda-build SHAs. It starts on the SHA dispatched most recently.
 
-- **Summary**: one row per (suite, group, cache, config). Each row shows n, plus the median, IQR and min–max of the total, setup and test times. It also shows the % change against `intel-osx64` (positive means slower) and the median CPU count, RAM and xdist worker count.
+### Key findings
+
+This section answers the main question: how much slower or faster is Rosetta than Intel?
+
+- **Verdict**: one generated sentence covering the change in runner time per CI run, split into setup and tests. If the runners have different numbers of xdist workers, it also gives the per-worker change.
+- **Headline cards**: these use the scope closest to real CI, preferring the `full` suite over `curated` and a `warm` cache over `cold`. All figures compare Rosetta with Intel unless the card says otherwise:
+  - **Runner time per CI run**: the median total job time, summed over the serial and parallel jobs.
+  - **CI wall-clock**: the longest of those jobs.
+  - **Setup**, **tests (wall-clock)** and **tests per worker**: tests per worker is test time × xdist workers, which removes the effect of different core counts.
+  - **Rosetta vs native ARM**: the cost of emulation on the same hardware.
+  - **Typical test**: the geometric mean of the per-test ratios.
+  - **Failed or errored tests** for each config.
+
+  Cards show a 95% bootstrap confidence interval when every config has at least 2 repetitions.
+- **All CI-run comparisons**: the same figures for every suite × cache combination.
+- **Ratio chart**: the Rosetta/Intel ratio, with its confidence interval, for each group × cache cell and each metric.
+- **Where the time goes**: median minutes per phase, stacked for each config.
+- **Which tests are affected?**: the share of tests that are slower, 1.5× slower or 2× slower. It also shows the biggest slowdowns and speed-ups, and a log-log scatter of each test's Rosetta duration against its Intel duration. Tests that take under 0.5 s on Intel are left out, because noise dominates them.
+- **Caveats**: warnings generated from the data, such as too few repetitions, different runner sizes, only cold-cache runs, a curated rather than full suite, excluded jobs, or outcome differences.
+
+### Details
+
+- **Summary per job group**: one row per (suite, group, cache, config). Each row shows n, plus the median, IQR and min–max of the total, setup and test times. It also shows the % change against `intel-osx64` (positive means slower) and the median CPU count, RAM and xdist worker count.
   - **Total** is the GitHub job duration, and excludes queue time.
   - **Setup** is the sum of every timed phase before pytest: checkout, Rosetta, cache restore, setup-miniconda, SDK, conda install, pip install, verification and test selection.
   - **Test** is the pytest step.
-- **Distributions**: box and strip plots of the total, setup and test times for each config, split by group × cache.
+- **Distributions**: box plots, with every job shown as a point, of the total, setup and test times for each config, split by group × cache.
 - **Test time over time**: test time by dispatch date, which shows drift and runner noise.
 - **Per-test durations**: the median duration of each test per config, and the Rosetta/Intel ratio, sorted with the largest slowdowns first.
 - **Outcome differences**: tests whose outcome (pass, fail, skip with reason, xfail) differs between Rosetta and Intel in any run.
@@ -107,7 +129,7 @@ Per-job JSON (`schema_version: 1`) contains:
 | `benchmark/select_tests.py` | resolves curated IDs against the checked-out SHA and drops any that are unknown, so pytest doesn't abort |
 | `benchmark/collect_metrics.py` | `job`: writes the per-job JSON; `enrich`: adds API job timings in `collect` |
 | `benchmark/report.py`, `benchmark/templates/report.html.j2` | the HTML report |
-| `benchmark/requirements.txt` | report dependencies (jinja2, matplotlib) |
+| `benchmark/requirements.txt` | report dependencies (jinja2, plotly) |
 
 To build the report locally from a checkout of the data branch:
 

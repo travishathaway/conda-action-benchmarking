@@ -3,44 +3,166 @@
 <head>
 <meta charset="utf-8">
 <title>conda-build macOS benchmark: Rosetta vs Intel</title>
+<script type="text/javascript">{{ plotlyjs | safe }}</script>
 <style>
-  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 1.5rem auto; max-width: 1200px; padding: 0 1rem; color: #222; }
-  h1 { font-size: 1.5rem; } h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #ddd; } h3 { font-size: 1rem; }
+  :root { --intel: #1f77b4; --rosetta: #d62728; --native: #2ca02c; --muted: #6b7280; --border: #e5e7eb; }
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 1.5rem auto; max-width: 1240px; padding: 0 1rem; color: #1f2937; line-height: 1.45; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.3rem; margin-top: 2.2rem; border-bottom: 2px solid var(--border); padding-bottom: 0.2rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.6rem; }
   table { border-collapse: collapse; font-size: 0.82rem; margin: 0.5rem 0 1rem; }
-  th, td { border: 1px solid #ddd; padding: 0.25rem 0.5rem; text-align: right; vertical-align: top; }
-  th { background: #f4f4f4; } td.l, th.l { text-align: left; }
-  tr.baseline td { background: #f7fbff; }
-  .slower { color: #b30000; } .faster { color: #006b2e; }
-  .muted { color: #777; } .meta td { text-align: left; }
-  .plot svg { max-width: 100%; height: auto; }
+  th, td { border: 1px solid var(--border); padding: 0.3rem 0.55rem; text-align: right; vertical-align: top; }
+  th { background: #f9fafb; } td.l, th.l { text-align: left; }
+  tr.baseline td { background: #f5f9ff; }
+  .slower { color: #b91c1c; } .faster { color: #047857; }
+  .muted { color: var(--muted); } .meta td { text-align: left; }
   code { font-size: 0.85em; }
-  details { margin: 0.5rem 0; }
+  details { margin: 0.5rem 0; } summary { cursor: pointer; }
+  .toolbar { display: flex; gap: 1rem; align-items: center; margin: 0.8rem 0 0.4rem; flex-wrap: wrap; }
+  .findings { background: #fbfbfd; border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.4rem 1.2rem; }
+  .verdict { font-size: 1.12rem; margin: 0.4rem 0 1rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.75rem; margin: 0.8rem 0 1.2rem; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; }
+  .card .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .card .value { font-size: 1.6rem; font-weight: 600; margin: 0.15rem 0; }
+  .card .sub { font-size: 0.8rem; color: var(--muted); }
+  .card.primary { border-color: #fca5a5; box-shadow: 0 0 0 2px #fee2e2; }
+  .caveats { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 0.6rem 1rem; margin-top: 1rem; }
+  .caveats h3 { margin-top: 0.2rem; }
+  .caveats li { margin: 0.25rem 0; }
+  .plot { margin: 0.6rem 0 1rem; }
+  .pill { display: inline-block; border-radius: 999px; padding: 0 0.5rem; font-size: 0.78rem; background: #eef2ff; }
 </style>
 </head>
 <body>
-<h1>conda-build macOS benchmark: Rosetta vs Intel</h1>
+<h1>conda-build macOS CI: Rosetta 2 vs Intel</h1>
+<p class="muted">Is running the osx-64 CI job on Apple Silicon under Rosetta 2 (<code>{{ rosetta }}</code>) slower or faster than on Intel runners (<code>{{ baseline }}</code>)? Native osx-arm64 (<code>{{ native }}</code>) is shown as a reference for the cost of emulation.</p>
 <table class="meta">
   <tr><th class="l">Generated</th><td>{{ generated }}</td></tr>
   <tr><th class="l">Runs / jobs</th><td>{{ runs }} run(s), {{ jobs }} job(s)</td></tr>
-  <tr><th class="l">Dispatch dates</th><td>{% if first %}{{ first }} → {{ last }}{% else %}–{% endif %}</td></tr>
-  <tr><th class="l">conda-build SHAs</th><td>{% for s in sections %}<code>{{ s.short }}</code> ({{ s.jobs }} jobs){% if not loop.last %}, {% endif %}{% else %}none{% endfor %}</td></tr>
+  <tr><th class="l">Dispatch dates</th><td>{% if first %}{{ first }}{% if last != first %} → {{ last }}{% endif %}{% else %}–{% endif %}</td></tr>
 </table>
 
 {% if sections %}
-<label for="sha-select"><strong>conda-build SHA:</strong></label>
-<select id="sha-select">
-  {% for s in sections %}<option value="{{ s.sha }}">{{ s.short }} · {{ s.runs }} run(s), {{ s.jobs }} job(s)</option>{% endfor %}
-</select>
+<div class="toolbar">
+  <label for="sha-select"><strong>conda-build SHA:</strong></label>
+  <select id="sha-select">
+    {% for s in sections %}<option value="{{ s.sha }}">{{ s.short }} · {{ s.runs }} run(s), {{ s.jobs }} job(s)</option>{% endfor %}
+  </select>
+</div>
 {% else %}
 <p>No benchmark results found.</p>
 {% endif %}
 
-{% for s in sections %}
+{% for s in sections %}{% set f = s.findings %}{% set scope = f.scope %}
 <section class="sha" data-sha="{{ s.sha }}"{% if not loop.first %} hidden{% endif %}>
-<h2>conda-build <code>{{ s.sha }}</code></h2>
+
+<h2>Key findings <span class="muted" style="font-size:0.8rem;font-weight:normal">conda-build <code>{{ s.short }}</code></span></h2>
+<div class="findings">
+{% if f.verdict %}
+  <p class="verdict">{{ f.verdict }}</p>
+{% else %}
+  <p class="verdict muted">Not enough data to compare Rosetta with Intel for this SHA: both configurations need at least one job that passed the data-quality checks in the same group and cache mode.</p>
+{% endif %}
+
+{% if scope %}{% set c = scope.comparisons.rosetta_vs_intel %}{% set n = scope.comparisons.rosetta_vs_native %}
+  <p class="muted">Headline numbers use the <span class="pill">{{ scope.suite }}</span> suite with a <span class="pill">{{ scope.cache }}</span> cache, summed over the {{ scope.groups | join(" + ") }} jobs that make up one CI run. Percentages are Rosetta relative to Intel; positive means Rosetta is slower.</p>
+  <div class="cards">
+    {% macro card(label, comp, primary=false, note="") %}
+    <div class="card{% if primary %} primary{% endif %}">
+      <div class="label">{{ label }}</div>
+      {% if comp %}{% set p = comp.ratio | change %}
+      <div class="value {{ 'slower' if p > 0.5 else ('faster' if p < -0.5 else '') }}">{{ p | pct }}</div>
+      <div class="sub">{{ comp.tgt | secs }} vs {{ comp.ref | secs }} · {{ comp.ratio | ratio }}</div>
+      <div class="sub">95% CI {{ comp | ci }} · n={{ comp.n }}</div>
+      {% else %}<div class="value muted">–</div><div class="sub">no data</div>{% endif %}
+      {% if note %}<div class="sub">{{ note }}</div>{% endif %}
+    </div>
+    {% endmacro %}
+    {{ card("Runner time per CI run", c.total, true, "sum of total job time") }}
+    <div class="card">
+      <div class="label">CI wall-clock</div>
+      {% set wi = scope.per_config.get(baseline, {}).get("wall") %}{% set wr = scope.per_config.get(rosetta, {}).get("wall") %}
+      {% if scope.wall_ratio %}{% set p = scope.wall_ratio | change %}
+      <div class="value {{ 'slower' if p > 0.5 else ('faster' if p < -0.5 else '') }}">{{ p | pct }}</div>
+      <div class="sub">{{ wr | secs }} vs {{ wi | secs }}</div>
+      <div class="sub">longest of the jobs running in parallel</div>
+      {% else %}<div class="value muted">–</div><div class="sub">no data</div>{% endif %}
+    </div>
+    {{ card("Setup", c.setup, false, "checkout → conda install → test selection") }}
+    {{ card("Tests (wall-clock)", c.test) }}
+    {{ card("Tests per worker", c.core, false, "test time × xdist workers") }}
+    {{ card("Rosetta vs native ARM", n.total if n else none, false, "emulation overhead, same hardware") }}
+    {% for t in f.per_test if t.cache == scope.cache %}
+    <div class="card">
+      <div class="label">Typical test ({{ t.cache }})</div>
+      {% set p = t.geomean | change %}
+      <div class="value {{ 'slower' if p > 0.5 else ('faster' if p < -0.5 else '') }}">{{ p | pct }}</div>
+      <div class="sub">geometric mean of {{ t.n }} per-test ratios</div>
+      <div class="sub">{{ "%.0f" | format(t.slower * 100) }}% of tests slower on Rosetta</div>
+    </div>
+    {% endfor %}
+    <div class="card">
+      <div class="label">Failed / errored tests</div>
+      <div class="value" style="font-size:1.1rem">
+        {% for cfg, fc in f.failures.items() %}<span style="color:var(--{{ 'intel' if cfg == baseline else ('rosetta' if cfg == rosetta else 'native') }})">{{ short[cfg] }} {{ fc.failed }}</span>{% if not loop.last %} · {% endif %}{% endfor %}
+      </div>
+      <div class="sub">summed over jobs in the stats; see Outcome differences</div>
+    </div>
+  </div>
+
+  <h3>All CI-run comparisons</h3>
+  <table>
+    <tr><th class="l">suite</th><th class="l">cache</th><th>n</th>
+      <th>Intel<br><span class="muted">runner time</span></th><th>Rosetta<br><span class="muted">runner time</span></th><th>ARM native<br><span class="muted">runner time</span></th>
+      <th>Δ total</th><th>95% CI</th><th>Δ wall-clock</th><th>Δ setup</th><th>Δ tests</th><th>Δ tests per worker</th><th>Rosetta vs native</th></tr>
+    {% for sc in f.scopes %}{% set cc = sc.comparisons.get("rosetta_vs_intel") %}{% set nn = sc.comparisons.get("rosetta_vs_native") %}
+    <tr{% if sc is sameas scope %} class="baseline"{% endif %}>
+      <td class="l">{{ sc.suite }}</td><td class="l">{{ sc.cache }}</td>
+      <td>{{ (cc.total.n if cc and cc.total else "–") }}</td>
+      {% for cfg in [baseline, rosetta, native] %}<td>{{ sc.per_config.get(cfg, {}).get("runner") | secs }}</td>{% endfor %}
+      {% for comp in [cc.total if cc else none] %}{% set p = comp.ratio | change if comp else none %}<td class="{% if p is not none %}{{ 'slower' if p > 0 else 'faster' }}{% endif %}">{{ p | pct }}</td><td>{{ comp | ci }}</td>{% endfor %}
+      {% set p = sc.wall_ratio | change %}<td class="{% if p is not none %}{{ 'slower' if p > 0 else 'faster' }}{% endif %}">{{ p | pct }}</td>
+      {% for m in ["setup", "test", "core"] %}{% set comp = cc[m] if cc else none %}{% set p = comp.ratio | change if comp else none %}<td class="{% if p is not none %}{{ 'slower' if p > 0 else 'faster' }}{% endif %}">{{ p | pct }}</td>{% endfor %}
+      {% set comp = nn.total if nn else none %}{% set p = comp.ratio | change if comp else none %}<td class="{% if p is not none %}{{ 'slower' if p > 0 else 'faster' }}{% endif %}">{{ p | pct }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="muted">Runner time is what a CI run costs: median total job time summed over the serial and parallel jobs. Wall-clock is the longest of those jobs, which is how long a developer waits. The highlighted row is the headline.</p>
+{% endif %}
+
+  {% if f.ratio_plot %}<div class="plot">{{ f.ratio_plot | safe }}</div>{% endif %}
+  {% if f.phase_plot %}<div class="plot">{{ f.phase_plot | safe }}</div>{% endif %}
+
+  {% if f.per_test %}
+  <h3>Which tests are affected?</h3>
+  {% for t in f.per_test %}
+  <p><strong>{{ t.cache }} cache</strong>, {{ t.n }} tests that take ≥ {{ min_test_seconds }} s on Intel:
+    the typical test is <strong>{{ t.geomean | describe }}</strong> on Rosetta (geometric mean {{ t.geomean | ratio }}, median {{ t.median | ratio }});
+    weighted by duration, total test work is {{ t.weighted | describe }} ({{ t.weighted | ratio }}).
+    {{ "%.0f" | format(t.slower * 100) }}% of tests are slower, {{ "%.0f" | format(t.slower_150 * 100) }}% more than 1.5× slower and {{ "%.0f" | format(t.slower_200 * 100) }}% more than 2× slower.</p>
+  <table>
+    <tr><th class="l">largest slowdowns</th><th>Intel s</th><th>Rosetta s</th><th>ratio</th></tr>
+    {% for r in t.top_slow %}<tr><td class="l"><code>{{ r.test }}</code></td><td>{{ r.medians[baseline] | num(1) }}</td><td>{{ r.medians[rosetta] | num(1) }}</td><td class="slower">{{ r.ratio | ratio }}</td></tr>{% endfor %}
+    {% if t.top_fast %}<tr><th class="l">largest speed-ups</th><th></th><th></th><th></th></tr>
+    {% for r in t.top_fast %}<tr><td class="l"><code>{{ r.test }}</code></td><td>{{ r.medians[baseline] | num(1) }}</td><td>{{ r.medians[rosetta] | num(1) }}</td><td class="faster">{{ r.ratio | ratio }}</td></tr>{% endfor %}{% endif %}
+  </table>
+  {% endfor %}
+  {% if f.scatter %}<div class="plot">{{ f.scatter | safe }}</div>{% endif %}
+  {% endif %}
+
+  {% if f.caveats %}
+  <div class="caveats">
+    <h3>Read these numbers with care</h3>
+    <ul>{% for note in f.caveats %}<li>{{ note }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+</div>
+
+<h2>Details</h2>
 <p class="muted">Configurations: {{ s.configs | join(", ") }}. Δ is the change in median vs <code>{{ baseline }}</code>; positive means slower.</p>
 
-<h3>Summary</h3>
+<h3>Summary per job group</h3>
 <table>
   <tr>
     <th class="l" rowspan="2">suite</th><th class="l" rowspan="2">group</th><th class="l" rowspan="2">cache</th><th class="l" rowspan="2">config</th><th rowspan="2">n</th>
@@ -65,21 +187,21 @@
 <p class="muted">Total is the GitHub job duration (queue time excluded). Setup is every timed phase before the test run; test is the pytest step.</p>
 
 <h3>Distributions</h3>
-{% for svg in s.plots %}{% if svg %}<div class="plot">{{ svg | safe }}</div>{% endif %}{% endfor %}
+{% for html in s.plots %}{% if html %}<div class="plot">{{ html | safe }}</div>{% endif %}{% endfor %}
 
 <h3>Test time over time</h3>
-{% if s.timeseries %}<div class="plot">{{ s.timeseries | safe }}</div>{% else %}<p class="muted">No data.</p>{% endif %}
+{% if s.timeseries %}<div class="plot">{{ s.timeseries | safe }}</div>{% else %}<p class="muted">Needs results from at least two dispatches.</p>{% endif %}
 
 <h3>Per-test durations</h3>
 {% for t in s.per_test %}
-<details{% if loop.first %} open{% endif %}>
+<details>
 <summary>{{ t.cache }} cache: {{ t.total }} test(s){% if t.total > per_test_limit %}, showing the {{ per_test_limit }} with the largest Rosetta/Intel ratio{% endif %}</summary>
 <table>
-  <tr><th class="l">test</th>{% for c in t.configs %}<th>{{ c }}<br><span class="muted">median s</span></th>{% endfor %}<th>Rosetta / Intel</th></tr>
+  <tr><th class="l">test</th><th class="l">group</th>{% for c in t.configs %}<th>{{ c }}<br><span class="muted">median s</span></th>{% endfor %}<th>Rosetta / Intel</th></tr>
   {% for row in t.rows %}
-  <tr><td class="l"><code>{{ row.test }}</code></td>
-    {% for c in t.configs %}<td>{{ row.medians[c] | num(2) }}</td>{% endfor %}
-    <td class="{% if row.ratio is not none %}{{ 'slower' if row.ratio > 1 else 'faster' }}{% endif %}">{% if row.ratio is not none %}{{ "%.2f" | format(row.ratio) }}×{% else %}–{% endif %}</td></tr>
+  <tr><td class="l"><code>{{ row.test }}</code></td><td class="l">{{ row.group }}</td>
+    {% for c in t.configs %}<td>{{ row.medians.get(c) | num(2) }}</td>{% endfor %}
+    <td class="{% if row.ratio is not none %}{{ 'slower' if row.ratio > 1 else 'faster' }}{% endif %}">{{ row.ratio | ratio }}</td></tr>
   {% endfor %}
 </table>
 </details>
@@ -131,6 +253,9 @@
     select.addEventListener("change", function () {
       document.querySelectorAll("section.sha").forEach(function (s) {
         s.hidden = s.getAttribute("data-sha") !== select.value;
+        if (!s.hidden) {
+          s.querySelectorAll(".plotly-graph-div").forEach(function (d) { Plotly.Plots.resize(d); });
+        }
       });
     });
   })();
